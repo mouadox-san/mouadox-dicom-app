@@ -1,0 +1,20 @@
+node_modules/
+dist/
+dist-test/
+installateur/
+impression/imprimer/
+*.spec
+build/
+__pycache__/
+# Réglages propres à chaque ordinateur
+impression/config.json
+segmentation/config.json
+# Jamais d'images médicales dans le dépôt
+exemples/
+*.dcm
+*.IMG
+DICOMDIR
+*.log
+# Produit par application/paquets.py
+application/paquets.nsh
+*.7z

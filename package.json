@@ -1,0 +1,33 @@
+{
+  "name": "mouadox-dicom-app",
+  "version": "0.3.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node serveur.mjs",
+    "app": "electron .",
+    "installateur": "vite build && electron-builder --win --config application/construire.json"
+  },
+  "devDependencies": {
+    "@cornerstonejs/core": "5.29.8",
+    "@cornerstonejs/dicom-image-loader": "5.29.8",
+    "@cornerstonejs/metadata": "5.29.8",
+    "@cornerstonejs/tools": "5.29.8",
+    "@cornerstonejs/utils": "5.29.8",
+    "@kitware/vtk.js": "36.4.1",
+    "d3-array": "3.2.4",
+    "d3-interpolate": "3.0.1",
+    "dicom-parser": "1.8.21",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "events": "3.3.0",
+    "gl-matrix": "3.4.3",
+    "vite": "8.4.5"
+  },
+  "description": "Mouadox DICOM App : coupes, 3D, radiographies, segmentation et planches de clichés (version sous développement)",
+  "author": "Mouadox DICOM App",
+  "main": "application/principal.mjs"
+}

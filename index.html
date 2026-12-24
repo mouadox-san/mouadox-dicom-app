@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mouadox DICOM App</title>
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<header>
+  <img id="logo" src="/logo.svg" width="36" height="36" alt="Mouadox DICOM App">
+  <button id="ouvrir" class="principal">Ouvrir un dossier</button>
+  <input id="dossier" type="file" webkitdirectory multiple hidden>
+  <div id="outils" class="groupe" role="group" aria-label="Outils"></div>
+  <button id="reconstruire" disabled>3 plans et 3D</button>
+  <label class="champ">Fenêtre
+    <select id="preset"></select>
+  </label>
+  <div class="groupe">
+    <button id="inverser" title="Inverser noir et blanc (I)">Inverser</button>
+    <button id="tourner" title="Tourner de 90°">Tourner</button>
+    <button id="miroir" title="Miroir horizontal">Miroir</button>
+    <button id="reset" title="Réinitialiser l'affichage (R)">Réinitialiser</button>
+  </div>
+  <div class="groupe">
+    <button id="ajouterPlanche" disabled title="Ajouter la vue affichée à la planche">Ajouter à la planche</button>
+    <button id="voirPlanche" disabled title="Composer et imprimer la planche de clichés">Planche</button>
+  </div>
+  <label class="case"><input id="masquer" type="checkbox"> Masquer l'identité</label>
+</header>
+<main>
+  <aside>
+    <h2>Séries</h2>
+    <div id="series"><p class="vide">Aucun examen ouvert.</p></div>
+    <div id="blocOrganes" hidden>
+      <h2>Organes</h2>
+      <div class="groupe"><button id="tousOrganes">Tout</button><button id="aucunOrgane">Aucun</button><button id="exporter">Exporter (CSV)</button></div>
+      <p class="petit" id="noteOrganes"></p>
+      <div id="organes"></div>
+    </div>
+    <h2>Mesures</h2>
+    <div id="mesures"><p class="vide">Aucune mesure.</p></div>
+    <button id="effacer" hidden>Effacer toutes les mesures</button>
+  </aside>
+  <section id="scene">
+    <div id="vue"></div>
+    <div id="plans"></div>
+    <div class="coin hg" id="hg"></div>
+    <div class="coin hd" id="hd"></div>
+    <div class="coin bg" id="bg"></div>
+    <div class="coin bd" id="bd"></div>
+    <b class="orient haut" id="oh"></b><b class="orient bas" id="ob"></b>
+    <b class="orient gauche" id="og"></b><b class="orient droite" id="od"></b>
+    <div id="accueil"><img src="/logo.svg" width="112" height="112" alt=""><h1>Mouadox DICOM App</h1><p>Ouvre un dossier d'examen DICOM, ou glisse-le ici.</p><p class="petit">Les images restent sur ton ordinateur.</p></div>
+    <div id="message" role="status" hidden></div>
+  </section>
+</main>
+<footer>
+  <div id="barre2d" class="barre">
+  <button id="lecture" disabled title="Lecture automatique (Espace)">Lecture</button>
+  <input id="coupe" type="range" min="1" max="1" value="1" disabled aria-label="Coupe">
+  <output id="num">0 / 0</output>
+  <label class="champ">Vitesse
+    <select id="ips"><option>5</option><option selected>10</option><option>20</option><option>30</option></select> i/s
+  </label>
+  </div>
+  <div id="barre3d" class="barre" hidden>
+    <label class="champ">Projection
+      <select id="projection"><option value="aucune">Aucune</option><option value="mip">MIP (maximum)</option><option value="minip">MinIP (minimum)</option><option value="moyenne">Moyenne</option></select>
+    </label>
+    <label class="champ">Épaisseur <input id="epaisseur" type="range" min="2" max="100" value="20" disabled> <output id="mm">20 mm</output></label>
+    <label class="champ" id="blocRendu">Rendu 3D <select id="rendu"></select></label>
+    <button id="comparer" title="Deux vues côte à côte, par exemple pour les rochers">Comparer droite / gauche</button>
+    <div class="groupe champ" id="barreCotes" hidden>
+      <label class="champ">Plan <select id="cotePlan"><option value="axial">Axial</option><option value="coronal">Coronal</option><option value="sagittal">Sagittal</option></select></label>
+      <label class="champ">Champ <select id="coteChamp"><option value="60">6 cm</option><option value="90" selected>9 cm (rochers)</option><option value="150">15 cm</option><option value="200">20 cm</option></select></label>
+      <label class="case"><input id="coteLie" type="checkbox" checked> Synchroniser</label>
+    </div>
+    <div class="groupe champ" id="blocSeg">
+      <button id="segmenter">Segmenter les organes</button>
+      <select id="precision" aria-label="Précision de la segmentation"><option value="rapide">Rapide (3 mm)</option><option value="precis">Précis (1,5 mm)</option></select>
+      <span id="segEtat" role="status"></span>
+    </div>
+  </div>
+  <span class="avert">Version sous développement</span>
+</footer>
+<dialog id="planche" aria-labelledby="plNom">
+  <div class="plReglages">
+    <h2 id="plNom">Planche de clichés</h2>
+    <label>Clichés par page <select id="plGrille"></select></label>
+    <label>Papier <select id="plFormat"><option>A4</option><option>A3</option><option value="f20">Film 20 × 25 cm (8 × 10 po)</option><option value="f25">Film 25 × 30 cm (10 × 12 po)</option><option value="f28">Film 28 × 35 cm (11 × 14 po)</option><option value="f35">Film 35 × 43 cm (14 × 17 po)</option></select></label>
+    <label>Orientation <select id="plSens"><option value="portrait">Portrait</option><option value="paysage">Paysage</option></select></label>
+    <label>Fond <select id="plFond"><option value="noir">Noir (film)</option><option value="blanc">Blanc (économise l'encre)</option></select></label>
+    <label>Titre <input id="plTitre" type="text" placeholder="Nom de l'examen"></label>
+    <label class="case"><input id="plLegendes" type="checkbox" checked> Légendes</label>
+    <label class="case"><input id="plIdentite" type="checkbox" checked> Identité et date</label>
+    <div id="plBloc">
+      <h2>Ajouter des coupes</h2>
+      <label>Plan <select id="plSource"></select></label>
+      <div class="plDuo"><label>De <input id="plDe" type="number" min="1"></label><label>à <input id="plA" type="number" min="1"></label></div>
+      <label>Nombre de clichés <input id="plNombre" type="number" min="1" max="120"></label>
+      <button id="plRemplir">Ajouter ces coupes</button>
+    </div>
+    <p id="plEtat" class="petit" role="status"></p>
+    <button id="plVider">Vider la planche</button>
+    <button id="plImprimer" class="principal">Imprimer ou PDF</button>
+    <button id="plPdf" hidden>Enregistrer en PDF</button>
+    <details id="repro">
+      <summary>Reprographe DICOM (Agfa, Fujifilm…)</summary>
+      <p id="rpAbsent" class="petit" hidden>Le module d'impression DICOM n'est pas installé.</p>
+      <form id="rpForme" autocomplete="off">
+        <label>Nom <input name="nom" type="text" placeholder="Salle scanner"></label>
+        <label>Adresse IP <input name="ip" type="text" placeholder="192.168.1.50" required></label>
+        <label>Port <input name="port" type="number" min="1" max="65535" required></label>
+        <label>AE Title de l'imprimante <input name="aeImprimante" type="text" maxlength="16" required></label>
+        <label>AE Title de ce PC <input name="aeLocal" type="text" maxlength="16" required></label>
+        <label>Résolution (dpi) <input name="dpi" type="number" min="100" max="600" required></label>
+        <label>Support <select name="support"><option value="">Défaut de l'imprimante</option><option value="BLUE FILM">Film bleu</option><option value="CLEAR FILM">Film clair</option><option value="PAPER">Papier</option></select></label>
+        <label>Sortie <select name="destination"><option value="">Défaut de l'imprimante</option><option value="PROCESSOR">Développeuse</option><option value="MAGAZINE">Magasin</option></select></label>
+        <label>Lissage <select name="lissage"><option value="">Défaut de l'imprimante</option><option value="CUBIC">Cubique</option><option value="BILINEAR">Bilinéaire</option><option value="REPLICATE">Réplication</option><option value="NONE">Aucun</option></select></label>
+        <label>Densité maximale × 100 (0 : défaut) <input name="densiteMax" type="number" min="0" max="400"></label>
+        <button type="submit">Enregistrer les réglages</button>
+        <button type="button" id="rpTester">Tester la connexion</button>
+      </form>
+      <label>Exemplaires <input id="rpCopies" type="number" min="1" max="20" value="1"></label>
+      <button id="rpEnvoyer" class="principal">Envoyer au reprographe</button>
+      <p id="rpEtat" class="petit" role="status"></p>
+    </details>
+    <button id="plFermer">Fermer</button>
+  </div>
+  <div id="plApercu"></div>
+</dialog>
+<div id="impression"></div>
+<style id="pageImpression"></style>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

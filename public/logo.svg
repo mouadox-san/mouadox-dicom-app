@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <linearGradient id="dicomGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#14B8A6" />
+    </linearGradient>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+  </defs>
+
+  
+  <rect width="240" height="240" rx="52" fill="url(#bgGrad)" />
+
+  
+  <circle cx="120" cy="120" r="82" fill="none" stroke="#1E293B" stroke-width="6" />
+  <circle cx="120" cy="120" r="82" fill="none" stroke="url(#dicomGrad)" stroke-width="6" stroke-dasharray="110 22 40 22" stroke-linecap="round" />
+
+  
+  <line x1="120" y1="22" x2="120" y2="34" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" />
+  <line x1="120" y1="206" x2="120" y2="218" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" />
+  <line x1="22" y1="120" x2="34" y2="120" stroke="#14B8A6" stroke-width="4" stroke-linecap="round" />
+  <line x1="206" y1="120" x2="218" y2="120" stroke="#14B8A6" stroke-width="4" stroke-linecap="round" />
+
+  
+  <path d="M72 154 V88 L120 132 L168 88 V154" fill="none" stroke="#F8FAFC" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+
+  
+  <path d="M104 146 L136 174 M136 146 L104 174" fill="none" stroke="url(#dicomGrad)" stroke-width="7" stroke-linecap="round" />
+</svg>
